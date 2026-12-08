@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Receipt · SmartPark{% endblock %}
+{% block content %}
+<div class="formcard narrow receipt"><p class="eyebrow">SMARTPARK · PAYMENT RECEIPT</p><h1>Payment successful</h1><div class="amount">₹{{ payment.amount }}</div><p><b>Receipt #</b> {{ payment.pk }}</p><p><b>Vehicle</b> {{ payment.parking_session.vehicle.registration_number }}</p><p><b>Ticket</b> {{ payment.parking_session.ticket_code }}</p><p><b>Slot</b> {{ payment.parking_session.slot.code }}</p><p><b>Payment method</b> {{ payment.get_method_display }}</p><p><b>Paid at</b> {{ payment.paid_at|date:"d M Y, H:i" }}</p><span class="pill success">PAID</span><div class="actions"><a class="button secondary" href="{% url 'dashboard' %}">Dashboard</a><button class="button primary" onclick="window.print()">Print receipt</button></div></div>
+{% endblock %}

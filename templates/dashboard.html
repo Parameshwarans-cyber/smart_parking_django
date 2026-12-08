@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · SmartPark{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <div><p class="eyebrow">OVERVIEW</p><h1>Parking dashboard</h1><p class="muted">Monitor today's parking and charging activity.</p></div>
+  <a class="button primary" href="{% url 'vehicles:add' %}">＋ Vehicle entry</a>
+</div>
+<div class="stats">
+  <div class="stat"><span>Vehicles registered</span><strong>{{ vehicle_count }}</strong></div>
+  <div class="stat"><span>Currently parked</span><strong>{{ active_count }}</strong></div>
+  <div class="stat"><span>Available parking slots</span><strong>{{ available_slots }}</strong><small>{{ occupied_slots }} occupied / {{ total_slots }} total</small></div>
+  <div class="stat"><span>Today's paid revenue</span><strong>₹{{ revenue_today }}</strong></div>
+  <div class="stat"><span>Available EV chargers</span><strong>{{ available_chargers }}</strong></div>
+  <div class="stat"><span>Active charging sessions</span><strong>{{ charging_active }}</strong></div>
+</div>
+<div class="sectionhead"><h2>Currently parked vehicles</h2><a href="{% url 'vehicles:list' %}">All vehicles →</a></div>
+<div class="tablewrap">
+<table><thead><tr><th>Ticket</th><th>Vehicle</th><th>Customer</th><th>Slot</th><th>Entry time</th><th>Action</th></tr></thead><tbody>
+{% for s in active_sessions %}
+<tr><td>{{ s.ticket_code }}</td><td><b>{{ s.vehicle.registration_number }}</b><small>{{ s.vehicle.get_vehicle_type_display }}</small></td><td>{{ s.vehicle.customer.name }}</td><td>{{ s.slot.code }}</td><td>{{ s.entry_time|date:"d M Y, H:i" }}</td><td><a class="button small" href="{% url 'vehicles:checkout' s.pk %}">Checkout</a></td></tr>
+{% empty %}<tr><td colspan="6" class="empty">No vehicles are currently parked.</td></tr>{% endfor %}
+</tbody></table>
+</div>
+{% endblock %}

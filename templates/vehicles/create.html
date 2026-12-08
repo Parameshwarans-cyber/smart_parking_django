@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Vehicle entry · SmartPark{% endblock %}
+{% block content %}
+<div class="pagehead"><div><p class="eyebrow">VEHICLE MODULE</p><h1>New vehicle entry</h1><p class="muted">Enter customer and vehicle details. A free slot is assigned automatically.</p></div></div>
+<form method="post" class="formcard">{% csrf_token %}
+  <h2>Customer details</h2>{{ customer_form.as_p }}
+  <h2>Vehicle details</h2>{{ vehicle_form.as_p }}
+  <div class="actions"><a class="button secondary" href="{% url 'vehicles:list' %}">Cancel</a><button class="button primary">Register & assign slot</button></div>
+</form>
+{% endblock %}

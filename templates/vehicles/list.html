@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Vehicles · SmartPark{% endblock %}
+{% block content %}
+<div class="pagehead"><div><p class="eyebrow">VEHICLE MODULE</p><h1>Vehicles</h1><p class="muted">Register, search and manage parking entries.</p></div><a class="button primary" href="{% url 'vehicles:add' %}">＋ New entry</a></div>
+<form method="get" class="search"><input name="q" value="{{ q }}" placeholder="Search registration number"><button class="button">Search</button></form>
+<div class="tablewrap"><table><thead><tr><th>Registration</th><th>Customer</th><th>Type</th><th>Electric</th><th>Latest parking status</th></tr></thead><tbody>
+{% for v in vehicles %}<tr><td><b>{{ v.registration_number }}</b><small>{{ v.model_name }}</small></td><td>{{ v.customer.name }}<small>{{ v.customer.phone }}</small></td><td>{{ v.get_vehicle_type_display }}</td><td>{% if v.is_electric %}Yes{% else %}No{% endif %}</td><td>{% with s=v.sessions.first %}{% if s %}<span class="pill">{{ s.get_status_display }}</span> · {{ s.slot.code }}{% else %}No visits{% endif %}{% endwith %}</td></tr>
+{% empty %}<tr><td colspan="5" class="empty">No vehicles found.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

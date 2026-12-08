@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Payment · SmartPark{% endblock %}
+{% block content %}
+<div class="formcard narrow"><p class="eyebrow">PAYMENT</p><h1>Parking payment</h1>
+<p><b>Vehicle:</b> {{ session.vehicle.registration_number }}</p><p><b>Ticket:</b> {{ session.ticket_code }}</p><p><b>Entry:</b> {{ session.entry_time|date:"d M Y, H:i" }}</p><p><b>Exit:</b> {{ session.exit_time|date:"d M Y, H:i" }}</p>
+<div class="amount">₹{{ payment.amount }}</div><p class="muted">Demo payment recording only. No real money is collected.</p>
+{% if payment.status == "PAID" %}<a class="button primary" href="{% url 'payments:receipt' payment.pk %}">View receipt</a>{% else %}
+<form method="post">{% csrf_token %}<label>Payment method</label><select name="method"><option value="CASH">Cash</option><option value="UPI">UPI</option><option value="CARD">Card</option></select><button class="button primary full">Mark as paid</button></form>{% endif %}
+</div>
+{% endblock %}

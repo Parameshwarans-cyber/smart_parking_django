@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Admin login · SmartPark{% endblock %}
+{% block content %}
+<div class="login-card">
+  <p class="eyebrow">SMART PARKING MANAGEMENT</p>
+  <h1>Welcome back</h1>
+  <p class="muted">Sign in to manage vehicles, parking and EV charging.</p>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    {% if form.errors %}<p class="error">Username or password is incorrect.</p>{% endif %}
+    <button class="button primary full">Sign in</button>
+  </form>
+</div>
+{% endblock %}

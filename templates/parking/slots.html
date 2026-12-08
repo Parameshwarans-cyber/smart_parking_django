@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Parking slots · SmartPark{% endblock %}
+{% block content %}
+<div class="pagehead"><div><p class="eyebrow">PARKING MODULE</p><h1>Parking slots</h1><p class="muted">Live availability based on active parking sessions.</p></div></div>
+<div class="slotgrid">{% for slot in slots %}<div class="slot {% if slot.is_occupied %}occupied{% else %}available{% endif %}"><b>{{ slot.code }}</b><span>{{ slot.get_slot_type_display }}</span><small>{% if slot.is_occupied %}Occupied{% else %}Available{% endif %}</small></div>{% empty %}<p>No slots created yet. Run <code>python manage.py seed_demo</code>.</p>{% endfor %}</div>
+{% endblock %}

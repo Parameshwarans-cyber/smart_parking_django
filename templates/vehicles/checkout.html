@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Vehicle checkout · SmartPark{% endblock %}
+{% block content %}
+<div class="formcard narrow"><p class="eyebrow">CHECKOUT</p><h1>Vehicle exit</h1>
+<p><b>Vehicle:</b> {{ session.vehicle.registration_number }}</p><p><b>Ticket:</b> {{ session.ticket_code }}</p><p><b>Slot:</b> {{ session.slot.code }}</p><p><b>Entry time:</b> {{ session.entry_time|date:"d M Y, H:i" }}</p>
+<p class="muted">Confirming records the current exit time and calculates the parking fee.</p>
+<form method="post">{% csrf_token %}<div class="actions"><a class="button secondary" href="{% url 'dashboard' %}">Cancel</a><button class="button primary">Confirm exit & calculate fee</button></div></form>
+</div>
+{% endblock %}
